@@ -86,7 +86,7 @@ function statusLabel(status: PasswordRecoveryRequestStatus): string {
 function passwordStatusClass(status: PasswordRecoveryRequestStatus): string {
   switch (status) {
     case 'OPEN':
-      return 'border-blue-200 bg-blue-50 text-blue-800';
+      return 'border-brand-200 bg-brand-50 text-brand-800';
     case 'IN_PROGRESS':
       return 'border-amber-200 bg-amber-50 text-amber-800';
     case 'RESOLVED':
@@ -116,7 +116,7 @@ function queuePriorityClass(priority: QueueItem['priority']): string {
   }
 
   if (priority === 2) {
-    return 'bg-blue-100 text-blue-700';
+    return 'bg-brand-100 text-brand-700';
   }
 
   return 'bg-slate-100 text-slate-700';
@@ -171,7 +171,7 @@ function incidentStatusClass(status: OperationalIncidentStatus): string {
   }
 
   if (status === 'INVESTIGATING' || status === 'MONITORING') {
-    return 'bg-blue-100 text-blue-700';
+    return 'bg-brand-100 text-brand-700';
   }
 
   return 'bg-amber-100 text-amber-700';
@@ -203,7 +203,7 @@ function severityClass(severity: OperationalIncidentSeverity): string {
   }
 
   if (severity === 'MEDIUM') {
-    return 'bg-blue-100 text-blue-700';
+    return 'bg-brand-100 text-brand-700';
   }
 
   return 'bg-slate-100 text-slate-700';
@@ -219,7 +219,7 @@ function trustStatusClass(status: string): string {
   }
 
   if (status === 'APPEALED') {
-    return 'bg-blue-100 text-blue-700';
+    return 'bg-brand-100 text-brand-700';
   }
 
   return 'bg-amber-100 text-amber-700';
@@ -900,7 +900,7 @@ export default function AdminSupportPage() {
             </Link>
             <button
               type='button'
-              className='inline-flex items-center rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-black disabled:opacity-60'
+              className='inline-flex items-center rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
               onClick={() => {
                 void loadDashboard();
               }}
@@ -918,7 +918,7 @@ export default function AdminSupportPage() {
           <SummaryCard label='Incidentes ativos' value={activeIncidents.length} />
         </div>
 
-        <p className={`mt-4 text-sm ${loading ? 'text-blue-700' : 'text-slate-600'}`}>
+        <p className={`mt-4 text-sm ${loading ? 'text-brand-700' : 'text-slate-600'}`}>
           {status}
         </p>
       </section>
@@ -956,7 +956,7 @@ export default function AdminSupportPage() {
               value={incidentTitle}
               onChange={(event) => setIncidentTitle(event.target.value)}
               maxLength={120}
-              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               placeholder='Ex.: disputa bloqueada a aguardar decisão'
             />
           </label>
@@ -968,7 +968,7 @@ export default function AdminSupportPage() {
               value={incidentImpactedArea}
               onChange={(event) => setIncidentImpactedArea(event.target.value)}
               maxLength={120}
-              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               placeholder='Suporte, pagamentos, trust, operação...'
             />
           </label>
@@ -981,7 +981,7 @@ export default function AdminSupportPage() {
               max={168}
               value={incidentBaseSlaHours}
               onChange={(event) => setIncidentBaseSlaHours(event.target.value)}
-              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               placeholder='24'
             />
           </label>
@@ -992,7 +992,7 @@ export default function AdminSupportPage() {
               value={incidentSummary}
               onChange={(event) => setIncidentSummary(event.target.value)}
               maxLength={600}
-              className='min-h-28 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='min-h-28 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               placeholder='Descreve o caso, impacto, bloqueios e próximo passo operacional.'
             />
           </label>
@@ -1004,7 +1004,7 @@ export default function AdminSupportPage() {
               onChange={(event) =>
                 setIncidentSource(event.target.value as OperationalIncidentSource)
               }
-              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
             >
               <option value='SUPPORT'>Suporte</option>
               <option value='REFUND_DISPUTE'>Disputa / refund</option>
@@ -1022,7 +1022,7 @@ export default function AdminSupportPage() {
                   event.target.value as OperationalIncidentSeverity,
                 )
               }
-              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
             >
               <option value='LOW'>Baixa</option>
               <option value='MEDIUM'>Média</option>
@@ -1038,7 +1038,7 @@ export default function AdminSupportPage() {
               value={incidentCustomerImpact}
               onChange={(event) => setIncidentCustomerImpact(event.target.value)}
               maxLength={240}
-              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               placeholder='Ex.: pagamento retido, decisão atrasada, sem resposta...'
             />
           </label>
@@ -1049,7 +1049,7 @@ export default function AdminSupportPage() {
               type='text'
               value={relatedJobId}
               onChange={(event) => setRelatedJobId(event.target.value)}
-              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               placeholder='jobId'
             />
           </label>
@@ -1060,7 +1060,7 @@ export default function AdminSupportPage() {
               type='text'
               value={relatedRefundId}
               onChange={(event) => setRelatedRefundId(event.target.value)}
-              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               placeholder='refundRequestId'
             />
           </label>
@@ -1071,7 +1071,7 @@ export default function AdminSupportPage() {
               type='text'
               value={relatedTrustId}
               onChange={(event) => setRelatedTrustId(event.target.value)}
-              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               placeholder='trustSafetyInterventionId'
             />
           </label>
@@ -1082,7 +1082,7 @@ export default function AdminSupportPage() {
               value={incidentEvidenceDraft}
               onChange={(event) => setIncidentEvidenceDraft(event.target.value)}
               maxLength={1000}
-              className='min-h-24 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='min-h-24 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               placeholder='Links internos, resumo de provas, referências de anexos ou observações factuais.'
             />
           </label>
@@ -1091,7 +1091,7 @@ export default function AdminSupportPage() {
         <div className='mt-4 flex flex-wrap gap-3'>
           <button
             type='button'
-            className='inline-flex items-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-black disabled:opacity-60'
+            className='inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
             onClick={() => {
               void handleCreateIncident();
             }}
@@ -1137,7 +1137,7 @@ export default function AdminSupportPage() {
               type='button'
               className={`rounded-full px-3 py-1.5 text-sm font-medium ${
                 filter === value
-                  ? 'bg-blue-100 text-blue-800'
+                  ? 'bg-brand-100 text-brand-800'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
               onClick={() => setFilter(value)}
@@ -1222,7 +1222,7 @@ export default function AdminSupportPage() {
                       </button>
                       <button
                         type='button'
-                        className='rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-black disabled:opacity-60'
+                        className='rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
                         onClick={() => {
                           void handlePasswordStatusUpdate(request.id, 'RESOLVED');
                         }}
@@ -1285,7 +1285,7 @@ export default function AdminSupportPage() {
                         </p>
                       ) : null}
                       {refundCase ? (
-                        <div className='rounded-xl border border-blue-100 bg-blue-50 p-3'>
+                        <div className='rounded-xl border border-brand-100 bg-brand-50 p-3'>
                           <div className='flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between'>
                             <div>
                               <p className='font-semibold text-slate-900'>
@@ -1430,7 +1430,7 @@ export default function AdminSupportPage() {
                           </button>
                           <button
                             type='button'
-                            className='rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-black disabled:opacity-60'
+                            className='rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
                             onClick={() => {
                               void handleRejectRefund(refund);
                             }}
@@ -1515,7 +1515,7 @@ export default function AdminSupportPage() {
                       </button>
                       <Link
                         href='/admin/moderation'
-                        className='rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-black'
+                        className='rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700'
                       >
                         Abrir trust
                       </Link>
@@ -1675,7 +1675,7 @@ export default function AdminSupportPage() {
                     ) : null}
                     <button
                       type='button'
-                      className='rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-black disabled:opacity-60'
+                      className='rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
                       onClick={() => {
                         void handleIncidentStatusChange(incident, 'RESOLVED');
                       }}

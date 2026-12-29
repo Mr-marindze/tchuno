@@ -140,7 +140,7 @@ export default function CustomerProfilePage() {
           </button>
         </div>
 
-        <p className={`mt-4 text-sm ${loading ? 'text-blue-700' : 'text-slate-600'}`}>
+        <p className={`mt-4 text-sm ${loading ? 'text-brand-700' : 'text-slate-600'}`}>
           {status}
         </p>
       </section>
@@ -204,7 +204,7 @@ export default function CustomerProfilePage() {
 
       <section className='rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5'>
         <LogoutButton
-          className='inline-flex items-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-black disabled:opacity-60'
+          className='inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
           label='Sair da conta'
         />
       </section>

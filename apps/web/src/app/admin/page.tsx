@@ -81,7 +81,7 @@ export default function AdminOverviewPage() {
           Visão operacional rápida para pedidos, execução e financeiro.
         </p>
 
-        <p className={`mt-4 text-sm ${loading ? 'text-blue-700' : 'text-slate-600'}`}>
+        <p className={`mt-4 text-sm ${loading ? 'text-brand-700' : 'text-slate-600'}`}>
           {status}
         </p>
 
@@ -117,31 +117,31 @@ export default function AdminOverviewPage() {
       <section className='grid gap-3 sm:grid-cols-2 lg:grid-cols-4'>
         <Link
           href='/admin/payments'
-          className='rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-900 shadow-sm hover:border-blue-300'
+          className='rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-900 shadow-sm hover:border-brand-300'
         >
           Pagamentos
         </Link>
         <Link
           href='/admin/users'
-          className='rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-900 shadow-sm hover:border-blue-300'
+          className='rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-900 shadow-sm hover:border-brand-300'
         >
           Utilizadores
         </Link>
         <Link
           href='/admin/moderation'
-          className='rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-900 shadow-sm hover:border-blue-300'
+          className='rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-900 shadow-sm hover:border-brand-300'
         >
           Trust & Safety
         </Link>
         <Link
           href='/admin/audit'
-          className='rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-900 shadow-sm hover:border-blue-300'
+          className='rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-900 shadow-sm hover:border-brand-300'
         >
           Auditoria
         </Link>
         <Link
           href='/admin/payments'
-          className='rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-900 shadow-sm hover:border-blue-300'
+          className='rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-900 shadow-sm hover:border-brand-300'
         >
           Reconciliação
         </Link>
@@ -156,7 +156,7 @@ function KpiCard(input: {
   tone: 'blue' | 'emerald' | 'orange' | 'rose' | 'amber';
 }) {
   const toneClass = {
-    blue: 'border-blue-200 bg-blue-50 text-blue-800',
+    blue: 'border-brand-200 bg-brand-50 text-brand-800',
     emerald: 'border-emerald-200 bg-emerald-50 text-emerald-800',
     orange: 'border-orange-200 bg-orange-50 text-orange-800',
     rose: 'border-rose-200 bg-rose-50 text-rose-800',

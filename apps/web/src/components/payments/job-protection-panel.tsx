@@ -103,7 +103,7 @@ function supportCaseStatusClass(status: string) {
   }
 
   if (status === 'INVESTIGATING' || status === 'MONITORING') {
-    return 'bg-blue-100 text-blue-700';
+    return 'bg-brand-100 text-brand-700';
   }
 
   return 'bg-amber-100 text-amber-700';
@@ -152,7 +152,7 @@ function SupportCaseTimeline(input: {
   }
 
   return (
-    <div className='mt-3 rounded-xl border border-blue-100 bg-white p-3'>
+    <div className='mt-3 rounded-xl border border-brand-100 bg-white p-3'>
       <div className='flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between'>
         <div>
           <p className='text-sm font-semibold text-slate-900'>
@@ -533,14 +533,14 @@ export function JobProtectionPanel(input: {
               value={cancelReason}
               onChange={(event) => setCancelReason(event.target.value)}
               maxLength={240}
-              className='min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               placeholder='Explica o motivo do cancelamento para deixar registo claro no produto.'
               disabled={runningCancel}
             />
           </label>
 
           {input.financial.refundSummary.canRequestRefund ? (
-            <div className='mt-3 space-y-3 rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm text-blue-800'>
+            <div className='mt-3 space-y-3 rounded-xl border border-brand-100 bg-brand-50 p-3 text-sm text-brand-800'>
               <label className='flex items-start gap-3'>
                 <input
                   type='checkbox'
@@ -565,7 +565,7 @@ export function JobProtectionPanel(input: {
                       value={refundReason}
                       onChange={(event) => setRefundReason(event.target.value)}
                       maxLength={240}
-                      className='min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                      className='min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                       placeholder='Explica o contexto do pedido de refund/disputa.'
                       disabled={runningCancel}
                     />
@@ -577,7 +577,7 @@ export function JobProtectionPanel(input: {
                       min={1}
                       value={refundAmount}
                       onChange={(event) => setRefundAmount(event.target.value)}
-                      className='w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                      className='w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                       disabled={runningCancel}
                     />
                   </label>
@@ -587,7 +587,7 @@ export function JobProtectionPanel(input: {
                       value={refundEvidence}
                       onChange={(event) => setRefundEvidence(event.target.value)}
                       maxLength={1000}
-                      className='min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                      className='min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                       placeholder='Ex.: conversa combinada, fotos, referência de comprovativo ou observações da equipa.'
                       disabled={runningCancel}
                     />
@@ -635,7 +635,7 @@ export function JobProtectionPanel(input: {
               value={refundReason}
               onChange={(event) => setRefundReason(event.target.value)}
               maxLength={240}
-              className='min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               placeholder='Descreve o problema, o contexto e o que esperas como resolução.'
               disabled={runningRefund}
             />
@@ -648,7 +648,7 @@ export function JobProtectionPanel(input: {
               min={1}
               value={refundAmount}
               onChange={(event) => setRefundAmount(event.target.value)}
-              className='w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               disabled={runningRefund}
             />
           </label>
@@ -659,7 +659,7 @@ export function JobProtectionPanel(input: {
               value={refundEvidence}
               onChange={(event) => setRefundEvidence(event.target.value)}
               maxLength={1000}
-              className='min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               placeholder='Links, notas, fotos entregues por outro canal ou resumo factual do caso.'
               disabled={runningRefund}
             />
@@ -672,7 +672,7 @@ export function JobProtectionPanel(input: {
           <div className='mt-4 flex flex-wrap items-center gap-3'>
             <button
               type='button'
-              className='inline-flex items-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-black disabled:opacity-60'
+              className='inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
               onClick={() => {
                 void handleCreateRefundRequest();
               }}

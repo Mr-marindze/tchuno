@@ -90,7 +90,6 @@ export function useMarketplaceDiscovery(): UseMarketplaceDiscoveryResult {
         const activeCategories = categories
           .filter((item) => item.isActive)
           .sort((a, b) => a.sortOrder - b.sortOrder)
-          .slice(0, 10)
           .map((item) => ({
             id: item.id,
             name: item.name,

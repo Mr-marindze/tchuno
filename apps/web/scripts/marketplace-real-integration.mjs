@@ -231,19 +231,29 @@ async function main() {
   try {
     await loginViaUi(page, CUSTOMER, "/app/pedidos");
     await page.getByRole("heading", { name: "Pedidos" }).waitFor();
+    await page.getByText("A carregar pedidos...").waitFor({ state: "detached" });
     await page.getByRole("button", { name: "Novo pedido" }).click();
 
-    const createForm = page.locator("form").filter({ hasText: "Criar pedido" });
-    await createForm.locator("select").selectOption({ label: "Eletricista" });
-    await createForm.locator('input[type="text"]').first().fill(requestTitle);
+    const createForm = page.locator("form#novo-pedido");
     await createForm
-      .locator("textarea")
+      .getByRole("heading", { name: "Novo pedido: Categoria" })
+      .waitFor();
+    const categoryOptions = createForm.locator("fieldset button");
+    const categoryOptionCount = await categoryOptions.count();
+    assert.ok(
+      categoryOptionCount > 0,
+      "Expected category choices in the first wizard step",
+    );
+    await categoryOptions.first().click();
+    await createForm.getByRole("button", { name: "Continuar" }).click();
+    await createForm.getByLabel("Título").fill(requestTitle);
+    await createForm
+      .getByLabel("Descrição")
       .fill("Teste real V1.2 com browser, API e Postgres.");
-    await createForm
-      .locator('input[type="text"]')
-      .nth(1)
-      .fill("Maputo - Polana");
-    await createForm.getByRole("button", { name: "Criar pedido" }).click();
+    await createForm.getByRole("button", { name: "Continuar" }).click();
+    await createForm.getByLabel("Zona (opcional)").fill("Maputo - Polana");
+    await createForm.getByRole("button", { name: "Continuar" }).click();
+    await createForm.getByRole("button", { name: "Publicar pedido" }).click();
     await page.waitForURL(/\/app\/pedidos\/[^/]+$/, { timeout: 45_000 });
     const requestId = page.url().split("/").pop();
     assert.ok(requestId, "request detail URL should include request id");

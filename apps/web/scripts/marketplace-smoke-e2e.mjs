@@ -808,6 +808,9 @@ async function run() {
               type: "text",
               value: "Sinais públicos para orientar a escolha",
             },
+            { type: "label", value: "O que precisas de resolver?" },
+            { type: "label", value: "Categoria" },
+            { type: "label", value: "Zona (opcional)" },
           ],
         },
         {
@@ -827,15 +830,17 @@ async function run() {
           ],
         },
         {
-          path: "/app/pedidos",
+          path: "/app/pedidos#novo-pedido",
           auth: "customer",
           heading: "Pedidos",
           block: "Acompanha os pedidos e avança no fluxo de propostas",
-          cta: /Novo pedido/,
+          cta: /Fechar formulário/,
           mustHave: [
             { type: "text", value: "Aguardando propostas" },
             { type: "text", value: "Pagamento pendente" },
+            { type: "text", value: "Passo 4 de 4" },
           ],
+          verifyDraft: true,
         },
         {
           path: "/app/pagamentos",
@@ -934,18 +939,31 @@ async function run() {
             ]);
           }
 
-          await context.addInitScript((tokens) => {
+          await context.addInitScript(({ tokens, requestPath }) => {
             localStorage.removeItem("tchuno_access_token");
             localStorage.removeItem("tchuno_refresh_token");
             localStorage.setItem("tchuno_device_id", "smoke-device");
             document.cookie =
               "tchuno_session_present=; Path=/; Max-Age=0; SameSite=Lax";
 
+            if (requestPath === "/app/pedidos#novo-pedido") {
+              sessionStorage.setItem(
+                "tchuno_pending_service_request_v1",
+                JSON.stringify({
+                  categorySlug: "eletricista",
+                  title: "Reparar instalação elétrica",
+                  description: "A tomada da cozinha deixou de funcionar.",
+                  location: "Maputo",
+                  createdAt: new Date().toISOString(),
+                }),
+              );
+            }
+
             if (tokens?.profile) {
               document.cookie =
                 "tchuno_session_present=1; Path=/; SameSite=Lax";
             }
-          }, seededTokens);
+          }, { tokens: seededTokens, requestPath: check.path });
 
           await context.route(
             /http:\/\/(localhost|127\.0\.0\.1):3001\/.*/,
@@ -989,6 +1007,19 @@ async function run() {
           await assertA11yBasics(page, check, viewportConfig.name);
           await assertRouteSpecificContent(page, check, viewportConfig.name);
 
+          if (check.verifyDraft) {
+            await page.getByText("Eletricista", { exact: true }).waitFor();
+            await page
+              .getByText("Reparar instalação elétrica", { exact: true })
+              .waitFor();
+            await page
+              .getByText("A tomada da cozinha deixou de funcionar.", {
+                exact: true,
+              })
+              .waitFor();
+            await page.getByText("Maputo", { exact: true }).waitFor();
+          }
+
           const bodyText = await page.locator("body").innerText();
           assert(
             !bodyText.includes("Status: Failed to fetch"),
@@ -1008,6 +1039,44 @@ async function run() {
             `${viewportConfig.name}-${routePathToScreenshotName(check.path)}.png`,
           );
           await page.screenshot({ path: screenshotFile, fullPage: true });
+
+          if (check.path === "/" && viewportConfig.name === "desktop") {
+            await page
+              .getByLabel("O que precisas de resolver?")
+              .fill("Reparar uma torneira que está a pingar na cozinha");
+            await page.getByLabel("Categoria").selectOption("canalizacao");
+            await page.getByLabel("Zona (opcional)").fill("Matola");
+            await page
+              .getByRole("button", { name: "Continuar com o pedido" })
+              .click();
+            await page.waitForURL((url) => url.pathname === "/login", {
+              timeout: 20_000,
+            });
+
+            const pendingDraft = await page.evaluate(() =>
+              sessionStorage.getItem("tchuno_pending_service_request_v1"),
+            );
+            assert(pendingDraft, "o rascunho do pedido não foi guardado");
+            const parsedDraft = JSON.parse(pendingDraft);
+            assert.deepEqual(
+              {
+                categorySlug: parsedDraft.categorySlug,
+                title: parsedDraft.title,
+                description: parsedDraft.description,
+                location: parsedDraft.location,
+              },
+              {
+                categorySlug: "canalizacao",
+                title: "Reparar uma torneira que está a pingar na cozinha",
+                description: "Reparar uma torneira que está a pingar na cozinha",
+                location: "Matola",
+              },
+            );
+            assert(
+              Number.isFinite(Date.parse(parsedDraft.createdAt)),
+              "o rascunho não tem timestamp válido",
+            );
+          }
 
           await page.close();
           await context.close();

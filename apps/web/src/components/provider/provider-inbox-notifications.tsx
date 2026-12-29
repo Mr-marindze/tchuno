@@ -20,7 +20,7 @@ function toneClasses(tone: ProviderInboxNotificationTone): string {
     return 'border-slate-200 bg-slate-50 text-slate-800';
   }
 
-  return 'border-blue-200 bg-blue-50 text-blue-900';
+  return 'border-brand-200 bg-brand-50 text-brand-900';
 }
 
 export function ProviderInboxNotifications(input: {

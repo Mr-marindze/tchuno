@@ -46,7 +46,7 @@ function getInvitationTone(status: string) {
     return 'bg-slate-100 text-slate-700 border-slate-200';
   }
 
-  return 'bg-blue-100 text-blue-700 border-blue-200';
+  return 'bg-brand-100 text-brand-700 border-brand-200';
 }
 
 function formatCurrencyMzn(value: number): string {
@@ -361,7 +361,7 @@ export default function ProviderRequestsPage() {
     return (
       <div className='mt-4 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3'>
         {fit ? (
-          <div className='rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm text-blue-800'>
+          <div className='rounded-xl border border-brand-100 bg-brand-50 p-3 text-sm text-brand-800'>
             <p className='font-semibold'>Resposta assistida</p>
             <p className='mt-1'>{fit.suggestionReason}</p>
             <p className='mt-1'>{fit.suggestionComment}</p>
@@ -380,7 +380,7 @@ export default function ProviderRequestsPage() {
                 [requestId]: event.target.value,
               }))
             }
-            className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+            className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
           />
         </label>
 
@@ -395,13 +395,13 @@ export default function ProviderRequestsPage() {
               }))
             }
             maxLength={320}
-            className='min-h-24 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+            className='min-h-24 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
           />
         </label>
 
         <button
           type='button'
-          className='inline-flex items-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-black disabled:opacity-60'
+          className='inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
           onClick={() => {
             void handleSubmitProposal(requestId);
           }}
@@ -470,19 +470,19 @@ export default function ProviderRequestsPage() {
               {highPriorityCount}
             </p>
           </article>
-          <article className='rounded-xl border border-blue-200 bg-blue-50 p-3'>
-            <p className='text-xs font-medium uppercase tracking-wide text-blue-700'>
+          <article className='rounded-xl border border-brand-200 bg-brand-50 p-3'>
+            <p className='text-xs font-medium uppercase tracking-wide text-brand-700'>
               Correspondencia local
             </p>
-            <p className='mt-1 text-lg font-semibold text-blue-700'>
+            <p className='mt-1 text-lg font-semibold text-brand-700'>
               {localPriorityCount}
             </p>
           </article>
-          <article className='rounded-xl border border-indigo-200 bg-indigo-50 p-3'>
-            <p className='text-xs font-medium uppercase tracking-wide text-indigo-700'>
+          <article className='rounded-xl border border-brand-200 bg-brand-50 p-3'>
+            <p className='text-xs font-medium uppercase tracking-wide text-brand-700'>
               Em analise
             </p>
-            <p className='mt-1 text-lg font-semibold text-indigo-700'>
+            <p className='mt-1 text-lg font-semibold text-brand-700'>
               {inbox.awaitingProposals.length}
             </p>
           </article>
@@ -514,7 +514,7 @@ export default function ProviderRequestsPage() {
           </div>
         ) : null}
 
-        <p className={`mt-4 text-sm ${loading ? 'text-blue-700' : 'text-slate-600'}`}>
+        <p className={`mt-4 text-sm ${loading ? 'text-brand-700' : 'text-slate-600'}`}>
           {status}
         </p>
       </section>
@@ -629,7 +629,7 @@ export default function ProviderRequestsPage() {
                       {requestStillOpen ? (
                         <button
                           type='button'
-                          className='inline-flex items-center rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60'
+                          className='inline-flex items-center rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
                           onClick={() =>
                             setExpandedRequestId((current) =>
                               current === invitation.request.id
@@ -662,7 +662,7 @@ export default function ProviderRequestsPage() {
                       {fit ? (
                         <button
                           type='button'
-                          className='inline-flex items-center rounded-lg border border-blue-300 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50'
+                          className='inline-flex items-center rounded-lg border border-brand-300 px-3 py-2 text-sm font-medium text-brand-700 hover:bg-brand-50'
                           onClick={() => applySuggestedResponse(invitation.request.id)}
                         >
                           Usar sugestao
@@ -672,7 +672,7 @@ export default function ProviderRequestsPage() {
                   </div>
 
                   {fit ? (
-                    <div className='mt-4 rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm text-blue-800'>
+                    <div className='mt-4 rounded-xl border border-brand-100 bg-brand-50 p-3 text-sm text-brand-800'>
                       <p className='font-semibold'>{fit.suggestionReason}</p>
                       <p className='mt-1'>{fit.suggestionComment}</p>
                       {typeof fit.suggestionPrice === 'number' ? (
@@ -731,7 +731,7 @@ export default function ProviderRequestsPage() {
                         <h3 className='text-base font-semibold text-slate-900'>
                           {request.title}
                         </h3>
-                        <span className='rounded-full border border-blue-200 bg-blue-100 px-2.5 py-1 text-xs font-semibold text-blue-700'>
+                        <span className='rounded-full border border-brand-200 bg-brand-100 px-2.5 py-1 text-xs font-semibold text-brand-700'>
                           Mercado aberto
                         </span>
                       </div>
@@ -744,7 +744,7 @@ export default function ProviderRequestsPage() {
                         <p>Local: {request.location ?? 'n/d'}</p>
                         <p>Categoria: {request.category?.name ?? request.categoryId}</p>
                       </div>
-                      <p className='text-xs text-blue-700'>Ainda sem tua proposta.</p>
+                      <p className='text-xs text-brand-700'>Ainda sem tua proposta.</p>
                       {fit ? (
                         <div className='grid gap-2 text-xs text-slate-600 sm:grid-cols-2 xl:grid-cols-4'>
                           <span
@@ -764,7 +764,7 @@ export default function ProviderRequestsPage() {
                     <div className='flex shrink-0 flex-wrap items-center gap-2'>
                       <button
                         type='button'
-                        className='inline-flex items-center rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700'
+                        className='inline-flex items-center rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700'
                         onClick={() =>
                           setExpandedRequestId((current) =>
                             current === request.id ? null : request.id,
@@ -776,7 +776,7 @@ export default function ProviderRequestsPage() {
                       {fit ? (
                         <button
                           type='button'
-                          className='inline-flex items-center rounded-lg border border-blue-300 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50'
+                          className='inline-flex items-center rounded-lg border border-brand-300 px-3 py-2 text-sm font-medium text-brand-700 hover:bg-brand-50'
                           onClick={() => applySuggestedResponse(request.id)}
                         >
                           Usar sugestao
@@ -786,7 +786,7 @@ export default function ProviderRequestsPage() {
                   </div>
 
                   {fit ? (
-                    <div className='mt-4 rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm text-blue-800'>
+                    <div className='mt-4 rounded-xl border border-brand-100 bg-brand-50 p-3 text-sm text-brand-800'>
                       <p className='font-semibold'>{fit.historyLabel}</p>
                       <p className='mt-1'>{fit.suggestionReason}</p>
                       <p className='mt-1'>{fit.suggestionComment}</p>

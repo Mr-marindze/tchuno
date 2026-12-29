@@ -31,7 +31,7 @@ function statusClass(status: string) {
   }
 
   if (status === 'APPEALED') {
-    return 'bg-blue-100 text-blue-700';
+    return 'bg-brand-100 text-brand-700';
   }
 
   if (status === 'OPEN') {
@@ -191,7 +191,7 @@ export default function AdminModerationPage() {
           <SummaryCard label='Alto risco' value={summary.highRiskCount} />
         </div>
 
-        <p className={`mt-4 text-sm ${loading ? 'text-blue-700' : 'text-slate-600'}`}>
+        <p className={`mt-4 text-sm ${loading ? 'text-brand-700' : 'text-slate-600'}`}>
           {status}
         </p>
       </section>
@@ -210,7 +210,7 @@ export default function AdminModerationPage() {
               type='button'
               className={`rounded-full px-3 py-1.5 text-sm font-medium ${
                 statusFilter === value
-                  ? 'bg-blue-100 text-blue-800'
+                  ? 'bg-brand-100 text-brand-800'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
               onClick={() => {
@@ -307,7 +307,7 @@ export default function AdminModerationPage() {
                     </button>
                     <button
                       type='button'
-                      className='rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-black disabled:opacity-60'
+                      className='rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-60'
                       onClick={() => {
                         void handleReview(item.id, 'ENFORCED');
                       }}

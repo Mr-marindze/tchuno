@@ -54,7 +54,7 @@ function statusClass(status: string) {
   }
 
   if (status === 'IN_PROGRESS') {
-    return 'bg-blue-100 text-blue-700';
+    return 'bg-brand-100 text-brand-700';
   }
 
   return 'bg-amber-100 text-amber-700';
@@ -385,7 +385,7 @@ export function JobMessagesWorkspace(input: {
           </Link>
         </div>
 
-        <p className={`mt-4 text-sm ${loading ? 'text-blue-700' : 'text-slate-600'}`}>
+        <p className={`mt-4 text-sm ${loading ? 'text-brand-700' : 'text-slate-600'}`}>
           {status}
         </p>
       </section>
@@ -420,7 +420,7 @@ export function JobMessagesWorkspace(input: {
                     type='button'
                     className={`w-full rounded-2xl border p-3 text-left transition ${
                       isActive
-                        ? 'border-blue-200 bg-blue-50'
+                        ? 'border-brand-200 bg-brand-50'
                         : 'border-slate-200 bg-slate-50 hover:border-slate-300'
                     }`}
                     onClick={() => {
@@ -437,7 +437,7 @@ export function JobMessagesWorkspace(input: {
                         </p>
                       </div>
                       {conversation.unreadCount > 0 ? (
-                        <span className='rounded-full bg-blue-600 px-2.5 py-1 text-xs font-semibold text-white'>
+                        <span className='rounded-full bg-brand-600 px-2.5 py-1 text-xs font-semibold text-white'>
                           {conversation.unreadCount}
                         </span>
                       ) : null}
@@ -480,7 +480,7 @@ export function JobMessagesWorkspace(input: {
               do fluxo oficial.
             </div>
           ) : threadLoading || !thread ? (
-            <p className='text-sm text-blue-700'>A carregar conversa...</p>
+            <p className='text-sm text-brand-700'>A carregar conversa...</p>
           ) : (
             <div className='space-y-4'>
               {moderationNotice ? (
@@ -589,7 +589,7 @@ export function JobMessagesWorkspace(input: {
                         value={appealReason}
                         onChange={(event) => setAppealReason(event.target.value)}
                         maxLength={240}
-                        className='min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                        className='min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                         placeholder='Explica por que esta mensagem deve ser revista pela equipa.'
                         disabled={appealing}
                       />
@@ -679,7 +679,7 @@ export function JobMessagesWorkspace(input: {
                       setMessageInput(event.target.value);
                     }}
                     maxLength={1000}
-                    className='min-h-28 w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                    className='min-h-28 w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                     placeholder='Escreve uma atualização, pergunta ou combinação de próximos passos.'
                     disabled={
                       sending ||
@@ -697,7 +697,7 @@ export function JobMessagesWorkspace(input: {
                   </p>
                   <button
                     type='button'
-                    className='inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60'
+                    className='inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
                     onClick={() => {
                       void handleSendMessage();
                     }}
