@@ -183,7 +183,7 @@ export default function ProviderProfilePage() {
           Mantem disponibilidade, zonas preferidas, categorias e dados publicos sempre atualizados.
         </p>
 
-        <p className={`mt-4 text-sm ${loading ? 'text-blue-700' : 'text-slate-600'}`}>
+        <p className={`mt-4 text-sm ${loading ? 'text-brand-700' : 'text-slate-600'}`}>
           {status}
         </p>
 
@@ -217,7 +217,7 @@ export default function ProviderProfilePage() {
               onChange={(event) => setPublicName(event.target.value)}
               maxLength={80}
               placeholder='Ex.: João Canalizações'
-              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
             />
             <span className='block text-xs text-slate-500'>
               Este nome aparece no catálogo e no teu perfil público. Se deixares vazio,
@@ -231,7 +231,7 @@ export default function ProviderProfilePage() {
               value={bio}
               onChange={(event) => setBio(event.target.value)}
               maxLength={1000}
-              className='min-h-24 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='min-h-24 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
             />
           </label>
 
@@ -243,7 +243,7 @@ export default function ProviderProfilePage() {
                 value={location}
                 onChange={(event) => setLocation(event.target.value)}
                 maxLength={240}
-                className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               />
             </label>
 
@@ -254,7 +254,7 @@ export default function ProviderProfilePage() {
                 min={0}
                 value={hourlyRate}
                 onChange={(event) => setHourlyRate(event.target.value)}
-                className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               />
             </label>
           </div>
@@ -267,7 +267,7 @@ export default function ProviderProfilePage() {
                 min={0}
                 value={experienceYears}
                 onChange={(event) => setExperienceYears(event.target.value)}
-                className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               />
             </label>
 
@@ -281,7 +281,7 @@ export default function ProviderProfilePage() {
                   setAvailabilityStatus(nextValue);
                   setIsAvailable(nextValue !== 'UNAVAILABLE');
                 }}
-                className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               >
                 <option value='AVAILABLE_NOW'>Disponível agora</option>
                 <option value='LIMITED_THIS_WEEK'>
@@ -304,7 +304,7 @@ export default function ProviderProfilePage() {
               onChange={(event) => setServiceAreas(event.target.value)}
               maxLength={400}
               placeholder='Ex.: Matola, Maputo, Boane'
-              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+              className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
             />
             <span className='block text-xs text-slate-500'>
               Separa por vírgulas as cidades, bairros ou zonas onde preferes
@@ -335,7 +335,7 @@ export default function ProviderProfilePage() {
 
           <button
             type='submit'
-            className='inline-flex items-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-black disabled:opacity-60'
+            className='inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
             disabled={saving}
           >
             {saving ? 'A guardar...' : 'Guardar perfil'}

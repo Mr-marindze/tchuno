@@ -45,7 +45,7 @@ function proposalStatusClass(status: string): string {
     return 'bg-rose-100 text-rose-700';
   }
 
-  return 'bg-blue-100 text-blue-700';
+  return 'bg-brand-100 text-brand-700';
 }
 
 function proposalOriginLabel(item: ProviderProposalFeedItem): string {
@@ -206,11 +206,11 @@ export default function ProviderProposalsPage() {
         </div>
 
         <div className='mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4'>
-          <article className='rounded-xl border border-blue-200 bg-blue-50 p-3'>
-            <p className='text-xs font-medium uppercase tracking-wide text-blue-700'>
+          <article className='rounded-xl border border-brand-200 bg-brand-50 p-3'>
+            <p className='text-xs font-medium uppercase tracking-wide text-brand-700'>
               Em análise
             </p>
-            <p className='mt-1 text-lg font-semibold text-blue-700'>
+            <p className='mt-1 text-lg font-semibold text-brand-700'>
               {inbox.awaitingProposals.length}
             </p>
           </article>
@@ -240,7 +240,7 @@ export default function ProviderProposalsPage() {
           </article>
         </div>
 
-        <p className={`mt-4 text-sm ${loading ? 'text-blue-700' : 'text-slate-600'}`}>
+        <p className={`mt-4 text-sm ${loading ? 'text-brand-700' : 'text-slate-600'}`}>
           {status}
           {total > 0 ? ` (${total} total)` : ''}
         </p>

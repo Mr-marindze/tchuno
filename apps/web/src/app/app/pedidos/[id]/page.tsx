@@ -106,7 +106,7 @@ function resolveFlowVisualState(
     return {
       label: 'Aguardando propostas',
       description: 'Ainda sem dados suficientes para este pedido.',
-      className: 'bg-blue-100 text-blue-700 ring-blue-200',
+      className: 'bg-brand-100 text-brand-700 ring-brand-200',
     };
   }
 
@@ -165,7 +165,7 @@ function resolveFlowVisualState(
   return {
     label: 'Aguardando propostas',
     description: 'Pedido aberto à espera de propostas.',
-    className: 'bg-blue-100 text-blue-700 ring-blue-200',
+    className: 'bg-brand-100 text-brand-700 ring-brand-200',
   };
 }
 
@@ -182,7 +182,7 @@ function getInvitationBadgeClass(status: string) {
     return 'bg-slate-200 text-slate-700';
   }
 
-  return 'bg-blue-100 text-blue-700';
+  return 'bg-brand-100 text-brand-700';
 }
 
 function getProposalBadgeClass(status: string) {
@@ -211,7 +211,7 @@ function getActivityToneClass(tone: RequestActivityTone) {
   }
 
   if (tone === 'blue') {
-    return 'border-blue-200 bg-blue-50 text-blue-900';
+    return 'border-brand-200 bg-brand-50 text-brand-900';
   }
 
   return 'border-slate-200 bg-slate-50 text-slate-900';
@@ -961,7 +961,7 @@ export default function OrderDetailsPage() {
           </Link>
         </div>
 
-        <p className={`mt-4 text-sm ${loading ? 'text-blue-700' : 'text-slate-600'}`}>
+        <p className={`mt-4 text-sm ${loading ? 'text-brand-700' : 'text-slate-600'}`}>
           {status}
         </p>
       </section>
@@ -1075,9 +1075,9 @@ export default function OrderDetailsPage() {
                     {operationalSnapshot?.seenInvitations ?? 0}
                   </p>
                 </div>
-                <div className='rounded-xl border border-blue-200 bg-blue-50 p-3'>
-                  <p className='text-xs text-blue-700'>Ainda sem resposta</p>
-                  <p className='mt-1 text-lg font-semibold text-blue-800'>
+                <div className='rounded-xl border border-brand-200 bg-brand-50 p-3'>
+                  <p className='text-xs text-brand-700'>Ainda sem resposta</p>
+                  <p className='mt-1 text-lg font-semibold text-brand-800'>
                     {operationalSnapshot?.pendingInvitations ?? 0}
                   </p>
                 </div>
@@ -1213,17 +1213,17 @@ export default function OrderDetailsPage() {
 
               <p
                 className={`mt-4 text-sm ${
-                  recommendationLoading ? 'text-blue-700' : 'text-slate-600'
+                  recommendationLoading ? 'text-brand-700' : 'text-slate-600'
                 }`}
               >
                 {recommendationStatus}
               </p>
 
               {inviteFeedback ? (
-                <p className='mt-2 text-sm text-blue-700'>{inviteFeedback}</p>
+                <p className='mt-2 text-sm text-brand-700'>{inviteFeedback}</p>
               ) : null}
 
-              <div className='mt-3 rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm text-blue-800'>
+              <div className='mt-3 rounded-xl border border-brand-100 bg-brand-50 p-3 text-sm text-brand-800'>
                 Esta lista serve para acelerar propostas. Não mostra contacto
                 direto nem cria contratação fora do fluxo oficial.
               </div>
@@ -1382,7 +1382,7 @@ export default function OrderDetailsPage() {
 
                           <button
                             type='button'
-                            className='mt-4 inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60'
+                            className='mt-4 inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60'
                             onClick={() => {
                               void handleInviteWorker(worker.userId, displayName);
                             }}
@@ -1462,7 +1462,7 @@ export default function OrderDetailsPage() {
 
                         <div className='flex flex-wrap items-center gap-2'>
                           {relatedInvitation ? (
-                            <span className='rounded-full bg-blue-100 px-2.5 py-1 text-xs font-semibold text-blue-700'>
+                            <span className='rounded-full bg-brand-100 px-2.5 py-1 text-xs font-semibold text-brand-700'>
                               Via convite
                             </span>
                           ) : null}
@@ -1478,7 +1478,7 @@ export default function OrderDetailsPage() {
                           {canSelect ? (
                             <button
                               type='button'
-                              className='inline-flex items-center rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60'
+                              className='inline-flex items-center rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
                               onClick={() => {
                                 void handleSelectProposal(proposal.id);
                               }}
@@ -1541,7 +1541,7 @@ export default function OrderDetailsPage() {
                         onChange={(event) => setAdjustTitle(event.target.value)}
                         minLength={3}
                         maxLength={140}
-                        className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                        className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                         required
                       />
                     </label>
@@ -1555,7 +1555,7 @@ export default function OrderDetailsPage() {
                         }
                         minLength={10}
                         maxLength={2000}
-                        className='min-h-28 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                        className='min-h-28 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                         required
                       />
                     </label>
@@ -1569,7 +1569,7 @@ export default function OrderDetailsPage() {
                           setAdjustLocation(event.target.value)
                         }
                         maxLength={240}
-                        className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                        className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                         placeholder='Cidade, bairro ou zona'
                       />
                     </label>
@@ -1582,7 +1582,7 @@ export default function OrderDetailsPage() {
                           onChange={(event) =>
                             setExtendExpiryHours(event.target.value)
                           }
-                          className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                          className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                         >
                           <option value='0'>Sem extensão</option>
                           <option value='12'>+12 horas</option>
@@ -1603,7 +1603,7 @@ export default function OrderDetailsPage() {
                   <div className='flex flex-wrap items-center gap-3'>
                     <button
                       type='submit'
-                      className='inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60'
+                      className='inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
                       disabled={adjustingRequest}
                     >
                       {adjustingRequest
@@ -1655,7 +1655,7 @@ export default function OrderDetailsPage() {
                 </p>
               </div>
             ) : canReviewRequest ? (
-              <div className='mt-4 rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800'>
+              <div className='mt-4 rounded-2xl border border-brand-200 bg-brand-50 p-4 text-sm text-brand-800'>
                 <p className='font-semibold'>Avaliação pendente</p>
                 <p className='mt-1'>
                   {selectedProposal?.provider?.name ?? 'O prestador selecionado'}{' '}
@@ -1698,7 +1698,7 @@ export default function OrderDetailsPage() {
               <div className='mt-4 flex flex-wrap items-center gap-3'>
                 <button
                   type='button'
-                  className='inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60'
+                  className='inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
                   onClick={() => {
                     void handleRecreateRequest();
                   }}
@@ -1718,7 +1718,7 @@ export default function OrderDetailsPage() {
               <div className='mt-4 flex flex-wrap items-center gap-3'>
                 <a
                   href='#avaliacao'
-                  className='inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700'
+                  className='inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700'
                 >
                   Avaliar agora
                 </a>
@@ -1856,7 +1856,7 @@ export default function OrderDetailsPage() {
                             type='button'
                             className={`rounded-full px-3 py-2 text-sm font-semibold transition-colors ${
                               isSelected
-                                ? 'bg-blue-600 text-white'
+                                ? 'bg-brand-600 text-white'
                                 : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
                             }`}
                             onClick={() => setReviewRating(value)}
@@ -1874,7 +1874,7 @@ export default function OrderDetailsPage() {
                       value={reviewComment}
                       onChange={(event) => setReviewComment(event.target.value)}
                       maxLength={1000}
-                      className='min-h-28 w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                      className='min-h-28 w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                       placeholder='Ex.: comunicação clara, chegou a horas e resolveu o problema.'
                     />
                   </label>
@@ -1882,7 +1882,7 @@ export default function OrderDetailsPage() {
                   <div className='flex flex-wrap items-center gap-3'>
                     <button
                       type='submit'
-                      className='inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60'
+                      className='inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
                       disabled={submittingReview}
                     >
                       {submittingReview ? 'A enviar...' : 'Enviar avaliação'}

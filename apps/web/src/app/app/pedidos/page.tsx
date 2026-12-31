@@ -2,10 +2,12 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FormEvent, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ensureSession } from '@/lib/auth';
 import { Category, listCategories } from '@/lib/categories';
+import { NewRequestInput, NewRequestWizard } from '@/components/requests/new-request-wizard';
 import { humanizeUnknownError } from '@/lib/http-errors';
+import { consumePendingServiceRequestDraft } from '@/lib/service-request-draft';
 import {
   createServiceRequest,
   listMyServiceRequests,
@@ -111,7 +113,7 @@ function getRequestFlowState(request: ServiceRequest): FlowState {
     key: 'awaiting',
     label: 'Aguardando propostas',
     hint: 'Pedido aberto à espera de propostas.',
-    badgeClass: 'bg-blue-100 text-blue-700 ring-1 ring-inset ring-blue-200',
+    badgeClass: 'bg-brand-100 text-brand-700 ring-1 ring-inset ring-brand-200',
   };
 }
 
@@ -139,11 +141,9 @@ export default function CustomerOrdersPage() {
   const [recreatingRequestId, setRecreatingRequestId] = useState<string | null>(null);
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [status, setStatus] = useState('A carregar pedidos...');
-
-  const [categoryId, setCategoryId] = useState('');
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [location, setLocation] = useState('');
+  const [initialDraft, setInitialDraft] = useState<NewRequestInput | null>(null);
+  const [draftCategoryUnavailable, setDraftCategoryUnavailable] = useState(false);
+  const [createError, setCreateError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -176,12 +176,35 @@ export default function CustomerOrdersPage() {
 
         setAccessToken(token);
         setRequests(requestResponse.data);
-        setCategories(allCategories.filter((category) => category.isActive));
-        setStatus(
-          requestResponse.data.length > 0
-            ? `Encontrados ${requestResponse.data.length} pedido(s).`
-            : 'Ainda não tens pedidos. Cria o teu primeiro pedido.',
-        );
+        const activeCategories = allCategories.filter((category) => category.isActive);
+        setCategories(activeCategories);
+
+        const pendingDraft = consumePendingServiceRequestDraft();
+        if (pendingDraft) {
+          const matchingCategory = activeCategories.find(
+            (category) => category.slug === pendingDraft.categorySlug,
+          );
+          setInitialDraft({
+            categoryId: matchingCategory?.id ?? '',
+            title: pendingDraft.title,
+            description: pendingDraft.description,
+            location: pendingDraft.location,
+          });
+          setDraftCategoryUnavailable(!matchingCategory);
+          setShowCreateForm(true);
+          setStatus(
+            matchingCategory
+              ? 'Rascunho carregado. Revê os dados antes de publicar o pedido.'
+              : 'Rascunho carregado. Escolhe uma categoria disponível antes de publicar.',
+          );
+        } else {
+          setShowCreateForm(window.location.hash === '#novo-pedido');
+          setStatus(
+            requestResponse.data.length > 0
+              ? `Encontrados ${requestResponse.data.length} pedido(s).`
+              : 'Ainda não tens pedidos. Cria o teu primeiro pedido.',
+          );
+        }
       } catch (error) {
         if (active) {
           setStatus(humanizeUnknownError(error, 'Falha ao carregar pedidos.'));
@@ -213,34 +236,23 @@ export default function CustomerOrdersPage() {
     setRequests(response.data);
   }
 
-  async function handleCreateRequest(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
+  async function handleCreateRequest(input: NewRequestInput) {
     if (!accessToken) {
-      setStatus('Sessão inválida. Faz login novamente.');
+      setCreateError('Sessão inválida. Faz login novamente.');
       return;
     }
 
     setSaving(true);
-    setStatus('A criar pedido...');
+    setCreateError(null);
 
     try {
-      const createdRequest = await createServiceRequest(accessToken, {
-        categoryId,
-        title,
-        description,
-        location: location.trim() || undefined,
-      });
-
-      setCategoryId('');
-      setTitle('');
-      setDescription('');
-      setLocation('');
+      const createdRequest = await createServiceRequest(accessToken, input);
+      setInitialDraft(null);
       setShowCreateForm(false);
       setStatus('Pedido criado com sucesso.');
       router.push(`/app/pedidos/${createdRequest.id}`);
     } catch (error) {
-      setStatus(humanizeUnknownError(error, 'Falha ao criar pedido.'));
+      setCreateError(humanizeUnknownError(error, 'Falha ao criar pedido.'));
     } finally {
       setSaving(false);
     }
@@ -287,7 +299,10 @@ export default function CustomerOrdersPage() {
 
   return (
     <main className='space-y-5'>
-      <section className='rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6'>
+      <section
+        id='novo-pedido'
+        className='scroll-mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6'
+      >
         <div className='flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between'>
           <div>
             <h1 className='text-2xl font-semibold text-slate-900'>Pedidos</h1>
@@ -299,7 +314,7 @@ export default function CustomerOrdersPage() {
 
           <button
             type='button'
-            className='inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700'
+            className='inline-flex items-center justify-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700'
             onClick={() => setShowCreateForm((current) => !current)}
           >
             {showCreateForm ? 'Fechar formulário' : 'Novo pedido'}
@@ -315,11 +330,11 @@ export default function CustomerOrdersPage() {
               {requests.length}
             </p>
           </article>
-          <article className='rounded-xl border border-blue-200 bg-blue-50 p-3'>
-            <p className='text-xs font-medium uppercase tracking-wide text-blue-700'>
+          <article className='rounded-xl border border-brand-200 bg-brand-50 p-3'>
+            <p className='text-xs font-medium uppercase tracking-wide text-brand-700'>
               Aguardando propostas
             </p>
-            <p className='mt-1 text-lg font-semibold text-blue-700'>
+            <p className='mt-1 text-lg font-semibold text-brand-700'>
               {metrics.awaiting}
             </p>
           </article>
@@ -334,84 +349,29 @@ export default function CustomerOrdersPage() {
         </div>
 
         {showCreateForm ? (
-          <form className='mt-4 space-y-3' onSubmit={handleCreateRequest}>
-            <div className='grid gap-3 sm:grid-cols-2'>
-              <label className='space-y-1 text-sm text-slate-700'>
-                <span>Categoria</span>
-                <select
-                  value={categoryId}
-                  onChange={(event) => setCategoryId(event.target.value)}
-                  className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
-                  required
-                >
-                  <option value=''>Seleciona</option>
-                  {categories.map((category) => (
-                    <option key={category.id} value={category.id}>
-                      {category.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <label className='space-y-1 text-sm text-slate-700'>
-                <span>Título</span>
-                <input
-                  type='text'
-                  value={title}
-                  onChange={(event) => setTitle(event.target.value)}
-                  minLength={3}
-                  maxLength={140}
-                  className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
-                  required
-                />
-              </label>
-            </div>
-
-            <label className='space-y-1 text-sm text-slate-700'>
-              <span>Descrição</span>
-              <textarea
-                value={description}
-                onChange={(event) => setDescription(event.target.value)}
-                minLength={10}
-                maxLength={2000}
-                className='min-h-28 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
-                required
-              />
-            </label>
-
-            <label className='space-y-1 text-sm text-slate-700'>
-              <span>Localização (opcional)</span>
-              <input
-                type='text'
-                value={location}
-                onChange={(event) => setLocation(event.target.value)}
-                maxLength={240}
-                className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
-              />
-            </label>
-
-            <div className='flex flex-wrap items-center gap-2'>
-              <button
-                type='submit'
-                className='inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60'
-                disabled={saving}
-              >
-                {saving ? 'A guardar...' : 'Criar pedido'}
-              </button>
-              <button
-                type='button'
-                className='inline-flex items-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100'
-                onClick={() => {
-                  void reloadRequests();
-                }}
-              >
-                Recarregar lista
-              </button>
-            </div>
-          </form>
+          <>
+            <NewRequestWizard
+              categories={categories}
+              initialDraft={initialDraft}
+              saving={saving}
+              error={createError}
+              categoryUnavailable={draftCategoryUnavailable}
+              onSubmit={handleCreateRequest}
+              onCancel={() => setShowCreateForm(false)}
+            />
+            <button
+              type='button'
+              className='rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100'
+              onClick={() => {
+                void reloadRequests();
+              }}
+            >
+              Recarregar lista
+            </button>
+          </>
         ) : null}
 
-        <p className={`mt-4 text-sm ${loading ? 'text-blue-700' : 'text-slate-600'}`}>
+        <p className={`mt-4 text-sm ${loading ? 'text-brand-700' : 'text-slate-600'}`}>
           {status}
         </p>
       </section>
@@ -470,7 +430,7 @@ export default function CustomerOrdersPage() {
                     {canReview ? (
                       <Link
                         href={`/app/pedidos/${request.id}#avaliacao`}
-                        className='inline-flex items-center justify-center rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700'
+                        className='inline-flex items-center justify-center rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700'
                       >
                         Avaliar agora
                       </Link>
@@ -479,7 +439,7 @@ export default function CustomerOrdersPage() {
                     {state.key === 'expired' ? (
                       <button
                         type='button'
-                        className='inline-flex items-center justify-center rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60'
+                        className='inline-flex items-center justify-center rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
                         onClick={() => {
                           void handleRecreateRequest(request.id);
                         }}

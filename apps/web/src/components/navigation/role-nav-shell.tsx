@@ -53,7 +53,7 @@ export function RoleNavShell({
                       className={[
                         'whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition',
                         isActive
-                          ? 'bg-blue-100 text-blue-800 ring-1 ring-inset ring-blue-200'
+                          ? 'bg-brand-100 text-brand-800 ring-1 ring-inset ring-brand-200'
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
                       ].join(' ')}
                     >

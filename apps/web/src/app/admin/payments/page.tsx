@@ -567,7 +567,7 @@ export default function AdminPaymentsPage() {
             </button>
             <button
               type='button'
-              className='inline-flex items-center rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-black disabled:opacity-60'
+              className='inline-flex items-center rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
               onClick={() => {
                 void handleReconcilePendingBatch();
               }}
@@ -606,7 +606,7 @@ export default function AdminPaymentsPage() {
           />
         </div>
 
-        <p className={`mt-4 text-sm ${loading ? 'text-blue-700' : 'text-slate-600'}`}>
+        <p className={`mt-4 text-sm ${loading ? 'text-brand-700' : 'text-slate-600'}`}>
           {status}
         </p>
       </section>
@@ -626,7 +626,7 @@ export default function AdminPaymentsPage() {
               type='button'
               className={`rounded-full px-3 py-1.5 text-sm font-medium ${
                 activeTab === tab
-                  ? 'bg-blue-100 text-blue-800'
+                  ? 'bg-brand-100 text-brand-800'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
               onClick={() => setActiveTab(tab)}
@@ -725,7 +725,7 @@ export default function AdminPaymentsPage() {
                       setPayoutAmount(String(Math.max(1, selectedIntent.providerNetAmount)));
                     }
                   }}
-                  className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                  className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                 >
                   <option value=''>Seleciona intent</option>
                   {intents.map((intent) => (
@@ -742,7 +742,7 @@ export default function AdminPaymentsPage() {
                   type='text'
                   value={payoutProviderUserId}
                   onChange={(event) => setPayoutProviderUserId(event.target.value)}
-                  className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                  className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                 />
               </label>
 
@@ -753,13 +753,13 @@ export default function AdminPaymentsPage() {
                   min={1}
                   value={payoutAmount}
                   onChange={(event) => setPayoutAmount(event.target.value)}
-                  className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                  className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                 />
               </label>
             </div>
             <button
               type='button'
-              className='mt-3 inline-flex items-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-black disabled:opacity-60'
+              className='mt-3 inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
               onClick={() => {
                 void handleCreatePayout();
               }}
@@ -815,7 +815,7 @@ export default function AdminPaymentsPage() {
                       {payout.status === 'APPROVED' ? (
                         <button
                           type='button'
-                          className='inline-flex items-center rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-black disabled:opacity-60'
+                          className='inline-flex items-center rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
                           onClick={() => {
                             void handleProcessPayout(payout.id);
                           }}
@@ -849,7 +849,7 @@ export default function AdminPaymentsPage() {
                 <select
                   value={refundIntentId}
                   onChange={(event) => setRefundIntentId(event.target.value)}
-                  className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                  className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                 >
                   <option value=''>Seleciona intent</option>
                   {intents.map((intent) => (
@@ -867,7 +867,7 @@ export default function AdminPaymentsPage() {
                   min={1}
                   value={refundAmount}
                   onChange={(event) => setRefundAmount(event.target.value)}
-                  className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                  className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                 />
               </label>
 
@@ -879,7 +879,7 @@ export default function AdminPaymentsPage() {
                   maxLength={240}
                   value={refundReason}
                   onChange={(event) => setRefundReason(event.target.value)}
-                  className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                  className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                 />
               </label>
 
@@ -889,14 +889,14 @@ export default function AdminPaymentsPage() {
                   value={refundEvidenceDraft}
                   onChange={(event) => setRefundEvidenceDraft(event.target.value)}
                   maxLength={1000}
-                  className='min-h-24 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                  className='min-h-24 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
                   placeholder='Resumo factual, links internos, comprovativos ou notas recolhidas pela equipa.'
                 />
               </label>
             </div>
             <button
               type='button'
-              className='mt-3 inline-flex items-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-black disabled:opacity-60'
+              className='mt-3 inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
               onClick={() => {
                 void handleCreateRefund();
               }}
@@ -970,7 +970,7 @@ export default function AdminPaymentsPage() {
                       <div className='mt-3 flex flex-wrap gap-2'>
                         <button
                           type='button'
-                          className='inline-flex items-center rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-black disabled:opacity-60'
+                          className='inline-flex items-center rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
                           onClick={() => {
                             void handleApproveRefund(refund.id);
                           }}
@@ -1011,11 +1011,11 @@ export default function AdminPaymentsPage() {
                 value={releaseJobId}
                 onChange={(event) => setReleaseJobId(event.target.value)}
                 placeholder='jobId'
-                className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500'
+                className='w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-500'
               />
               <button
                 type='button'
-                className='inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-black disabled:opacity-60'
+                className='inline-flex items-center justify-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60'
                 onClick={() => {
                   void handleReleaseFunds();
                 }}

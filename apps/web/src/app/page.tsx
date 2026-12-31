@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { type FormEvent, useMemo, useState } from "react";
 import {
   FooterLinkGroup,
   FlowCard,
@@ -14,6 +14,7 @@ import {
 import { useMarketplaceDiscovery } from "@/components/marketplace/use-marketplace-discovery";
 import { buildAuthRoute, saveAuthIntent } from "@/lib/access-control";
 import { hasStoredSessionTokens } from "@/lib/auth";
+import { savePendingServiceRequestDraft } from "@/lib/service-request-draft";
 import { trackEvent } from "@/lib/tracking";
 import styles from "./page.module.css";
 
@@ -95,6 +96,10 @@ export default function Home() {
   const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hasSession] = useState(() => hasStoredSessionTokens());
+  const [quickDescription, setQuickDescription] = useState("");
+  const [quickCategorySlug, setQuickCategorySlug] = useState("");
+  const [quickLocation, setQuickLocation] = useState("");
+  const [quickRequestStatus, setQuickRequestStatus] = useState("");
 
   const loginHref = buildAuthRoute({
     mode: "login",
@@ -180,6 +185,55 @@ export default function Home() {
     });
 
     goToCreateRequest();
+  }
+
+  function handleQuickRequest(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const description = quickDescription.trim();
+    const category = marketCategories.find(
+      (item) => item.slug === quickCategorySlug,
+    );
+    if (!category || description.length < 10) {
+      setQuickRequestStatus(
+        "Escreve pelo menos 10 caracteres e seleciona uma categoria para continuar.",
+      );
+      return;
+    }
+    setQuickRequestStatus("");
+
+    const firstLine = description.split(/[\n.!?]/, 1)[0]?.trim() ?? "";
+    const title = (firstLine.length >= 3 ? firstLine : description)
+      .slice(0, 140)
+      .trim();
+
+    savePendingServiceRequestDraft({
+      categorySlug: category.slug,
+      title,
+      description,
+      location: quickLocation,
+    });
+    trackEvent("marketplace.cta.click", {
+      source: "landing.hero",
+      view: "landing",
+      label: "Continuar com o pedido",
+      ctaType: "primary",
+      sessionState: hasSession ? "authenticated" : "guest",
+      pricingContext: "quote-first",
+    });
+
+    const nextPath = "/app/pedidos#novo-pedido";
+    if (!hasSession) {
+      saveAuthIntent({
+        nextPath,
+        sourcePath: "/",
+        selectedService: category.name,
+      });
+      router.push(buildAuthRoute({ mode: "login", nextPath }));
+      return;
+    }
+
+    router.push(nextPath);
   }
 
   function handleFinalCreateRequest() {
@@ -280,6 +334,82 @@ export default function Home() {
             <p className={styles.heroSubtitle}>
               Descreve o serviço. Recebe propostas. Escolhe com confiança.
             </p>
+
+            <form
+              className={styles.quickRequestForm}
+              onSubmit={handleQuickRequest}
+              aria-label="Iniciar um pedido de serviço"
+            >
+              <label className={styles.quickRequestField}>
+                <span>O que precisas de resolver?</span>
+                <textarea
+                  value={quickDescription}
+                  onChange={(event) => setQuickDescription(event.target.value)}
+                  placeholder="Ex.: reparar uma torneira que está a pingar"
+                  minLength={10}
+                  maxLength={2000}
+                  rows={3}
+                  required
+                />
+              </label>
+
+              <div className={styles.quickRequestFields}>
+                <label className={styles.quickRequestField}>
+                  <span>Categoria</span>
+                  <select
+                    value={quickCategorySlug}
+                    onChange={(event) => setQuickCategorySlug(event.target.value)}
+                    required
+                    disabled={marketCategories.length === 0}
+                  >
+                    <option value="">
+                      {marketCategories.length > 0
+                        ? "Seleciona uma categoria"
+                        : "Categorias indisponíveis"}
+                    </option>
+                    {marketCategories.map((category) => (
+                      <option key={category.id} value={category.slug}>
+                        {category.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className={styles.quickRequestField}>
+                  <span>Zona (opcional)</span>
+                  <input
+                    type="text"
+                    value={quickLocation}
+                    onChange={(event) => setQuickLocation(event.target.value)}
+                    placeholder="Bairro ou cidade"
+                    maxLength={240}
+                  />
+                </label>
+              </div>
+
+              <p className={styles.quickRequestNote}>
+                O pedido fica como rascunho para reveres depois de entrar. Não
+                incluas uma morada exacta nesta descrição.
+              </p>
+
+              {quickRequestStatus ? (
+                <p
+                  className={styles.quickRequestNote}
+                  role="status"
+                  aria-live="polite"
+                >
+                  {quickRequestStatus}
+                </p>
+              ) : null}
+
+              <button
+                type="submit"
+                className={`primary ${styles.quickRequestSubmit}`}
+                disabled={marketCategories.length === 0}
+              >
+                Continuar com o pedido
+              </button>
+            </form>
 
             <div className={styles.heroActions}>
               <button
