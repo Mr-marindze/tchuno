@@ -11,10 +11,9 @@ const WEB_PORT = Number(process.env.SMOKE_WEB_PORT ?? 3105);
 const WEB_URL = `http://localhost:${WEB_PORT}`;
 const API_URL = "http://localhost:3001";
 const CHROME_PATH = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
-const SMOKE_SCREENSHOT_DIR = path.join(
-  ROOT_DIR,
-  "apps/web/test-results/marketplace-smoke",
-);
+const SMOKE_SCREENSHOT_DIR =
+  process.env.SMOKE_SCREENSHOT_DIR ??
+  path.join(ROOT_DIR, "apps/web/test-results/marketplace-smoke");
 
 const TOKENS = {
   customer: "smoke-customer-token",

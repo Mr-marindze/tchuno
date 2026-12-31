@@ -299,7 +299,10 @@ export default function CustomerOrdersPage() {
 
   return (
     <main className='space-y-5'>
-      <section className='rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6'>
+      <section
+        id='novo-pedido'
+        className='scroll-mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6'
+      >
         <div className='flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between'>
           <div>
             <h1 className='text-2xl font-semibold text-slate-900'>Pedidos</h1>
