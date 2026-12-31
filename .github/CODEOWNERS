@@ -1,12 +1,12 @@
 # Default repository ownership.
-* @Mr-marindze
+* @Mr-marindze @demidovitch2
 
 # Application areas.
-/apps/api/ @Mr-marindze
-/apps/web/ @Mr-marindze
-/packages/database/ @Mr-marindze
+/apps/api/ @Mr-marindze @demidovitch2
+/apps/web/ @Mr-marindze @demidovitch2
+/packages/database/ @Mr-marindze @demidovitch2
 
 # Product, architecture, security, and operations documentation.
-/docs/ @Mr-marindze
-/AGENTS.md @Mr-marindze
-/README.md @Mr-marindze
+/docs/ @Mr-marindze @demidovitch2
+/AGENTS.md @Mr-marindze @demidovitch2
+/README.md @Mr-marindze @demidovitch2
